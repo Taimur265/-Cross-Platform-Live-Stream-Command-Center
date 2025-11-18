@@ -1,0 +1,41 @@
+{
+  "name": "stream-command-center",
+  "version": "1.0.0",
+  "description": "Cross-Platform Live Stream Command Center for managing simultaneous live streams on YouTube and TikTok",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=server && npm run build --workspace=client",
+    "start": "npm run start --workspace=server",
+    "db:migrate": "npm run db:migrate --workspace=server",
+    "db:seed": "npm run db:seed --workspace=server",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Taimur265/-Cross-Platform-Live-Stream-Command-Center.git"
+  },
+  "keywords": [
+    "streaming",
+    "youtube",
+    "tiktok",
+    "live-streaming",
+    "chat-moderation",
+    "analytics"
+  ],
+  "author": "",
+  "license": "MIT"
+}
